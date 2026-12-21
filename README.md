@@ -156,7 +156,6 @@ Some features I would like to explore in future versions:
 | ------------ | ------------------------------------ |
 | Organization | Cognifyz Technologies                |
 | Internship   | Software Development                 |
-| Task         | Task 5                               |
 | Project      | Task Manager with File-Based Storage |
 
 ---
