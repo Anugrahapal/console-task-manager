@@ -1,27 +1,33 @@
-# Console-Based Task Manager
+# Task Manager with File-Based Storage
 
-A simple command-line Task Manager built using Python. It helps users organize their tasks by allowing them to add, view, update, delete, and track task completion.
+A simple command-line Task Manager built using Python. It allows users to add, view, update, delete, and manage their tasks through an interactive menu.
 
-This project was developed as part of my **Software Development Internship at Cognifyz Technologies** to improve my Python programming skills and gain practical experience with Object-Oriented Programming.
+The application uses JSON file storage to save task information automatically. This means tasks remain saved even after closing the application and can be accessed again whenever it is started.
+
+This project was developed as part of my **Software Development Internship at Cognifyz Technologies** to gain practical experience with Python programming, Object-Oriented Programming, and file handling.
 
 ## Features
 
-- **Add Task:** Create a new task with a title and description.
+- **Add Task:** Create a new task by entering its title and description.
 - **View Tasks:** Display all available tasks with their IDs and completion status.
 - **Update Task Title:** Change the title of an existing task.
 - **Update Task Description:** Edit the description of a task.
 - **Delete Task:** Remove a task using its unique ID.
-- **Mark as Complete:** Update a pending task's status to completed.
+- **Mark as Complete:** Change a task's status from Pending to Completed.
+- **File-Based Storage:** Save task information in a JSON file so it is not lost when the application closes.
+- **Automatic Data Loading:** Load previously saved tasks whenever the application starts.
+- **Automatic Saving:** Save changes whenever a task is added, updated, deleted, or marked as complete.
 - **Input Validation:** Handle empty titles, invalid task IDs, and incorrect inputs.
-- **Interactive Menu:** Navigate through different operations and exit the application easily.
+- **Error Handling:** Handle missing, empty, or invalid JSON files.
 
 ## Technologies Used
 
-- Python 5
+- Python
+- JSON
 - Object-Oriented Programming (OOP)
 - Functions and Classes
-- Lists and Loops
-- Conditional Statements
+- Lists and Dictionaries
+- File Handling
 - Exception Handling
 
 ## Project Structure
@@ -31,34 +37,36 @@ Task_Manager/
 │
 ├── main.py
 ├── task.py
+├── storage.py
+├── tasks.json
 └── README.md
 ```
 
 ### File Description
 
-| File        | Description                                                             |
-| ----------- | ----------------------------------------------------------------------- |
-| `main.py`   | Contains the main program, menu, and task management functions.         |
-| `task.py`   | Contains the Task class used to create and manage individual tasks.     |
-| `README.md` | Provides information about the project and instructions for running it. |
+| File         | Description                                                                   |
+| ------------ | ----------------------------------------------------------------------------- |
+| `main.py`    | Contains the main program, interactive menu, and task management functions.   |
+| `task.py`    | Contains the Task class used to create and manage individual tasks.           |
+| `storage.py` | Handles saving tasks to and loading tasks from the JSON file.                 |
+| `tasks.json` | Stores task details such as IDs, titles, descriptions, and completion status. |
+| `README.md`  | Provides information about the project and instructions for running it.       |
 
 ## Getting Started
 
-Follow these steps to run the project on your local machine.
+Follow these steps to run the project on your computer.
 
-### 1. Clone the Repository
+### 1. Download the Project
 
-```bash
-git clone <your-repository-url>
-```
+Download the project files and extract them into a folder on your computer.
 
-### 2. Navigate to the Project Folder
+### 2. Open the Project Folder
 
-```bash
-cd Task_Manager
-```
+Open the project folder in VS Code or your preferred code editor.
 
 ### 3. Run the Application
+
+Open the terminal inside the project folder and execute:
 
 ```bash
 python main.py
@@ -68,7 +76,7 @@ The Task Manager will start running in your terminal.
 
 ## How to Use
 
-Once you run the application, you will see the following menu:
+After starting the application, you will see the following menu:
 
 ```text
 ===== TASK MANAGER =====
@@ -86,14 +94,29 @@ Enter your choice:
 
 Enter the number corresponding to the operation you want to perform and follow the instructions displayed on the screen.
 
-After completing an operation, you can:
+After completing an operation:
 
 - Press **Enter** to return to the main menu.
 - Type **exit** to close the application.
 
-## Input Validation
+## Data Storage
 
-Basic input validation has been added to make the application more reliable and easier to use.
+The application uses Python's built-in `json` module to store task information in the `tasks.json` file.
+
+Here's how the storage works:
+
+- Previously saved tasks are loaded automatically when the application starts.
+- New tasks are saved automatically after being created.
+- Any updates or changes to existing tasks are saved automatically.
+- Deleted tasks are removed from the saved data.
+- Task IDs continue from the next available ID.
+- All saved tasks remain available even after closing and reopening the application.
+
+This allows users to manage their tasks without losing their data every time the program is closed.
+
+## Input Validation and Error Handling
+
+Basic input validation and error handling have been added to make the application more reliable and easier to use.
 
 Some examples include:
 
@@ -102,46 +125,42 @@ Some examples include:
 - The application checks whether a task exists before updating or deleting it.
 - A completed task cannot be marked as completed again.
 - Invalid menu choices and unexpected inputs are handled with appropriate messages.
-
-## Current Limitations
-
-- Tasks are stored in a Python list while the application is running.
-- All tasks are lost when the application is closed.
-- There is currently no file-based or database storage.
-
-These limitations can be addressed in future versions of the project.
+- Missing or empty JSON files are handled during application startup.
+- Invalid JSON data is detected and reported.
 
 ## What I Learned
 
-While working on this project, I got practical experience with:
+While working on this project, I gained practical experience with:
 
 - Creating and working with Python classes and objects.
-- Organizing code into smaller, reusable functions.
-- Managing data using Python lists.
-- Building an interactive, menu-driven application.
-- Using loops and conditional statements to control program flow.
-- Handling invalid inputs and exceptions.
-- Understanding how different parts of a Python application work together.
+- Organizing code into separate files and reusable functions.
+- Managing data using lists and dictionaries.
+- Reading and writing data using file handling.
+- Storing and retrieving information in JSON format.
+- Implementing persistent data storage.
+- Handling invalid inputs and file-related exceptions.
+- Understanding how different Python modules work together.
 
 ## Future Improvements
 
 Some features I would like to explore in future versions:
 
-- Save tasks in a file so they remain available after closing the application.
-- Add task priorities.
-- Add due dates and deadlines.
-- Implement task searching and filtering.
+- Add priorities to tasks.
+- Set due dates and deadlines.
+- Add options to search and filter tasks.
+- Explore database integration for better data management.
 
 ## Internship Details
 
-| Detail       | Information                |
-| ------------ | -------------------------- |
-| Organization | Cognifyz Technologies      |
-| Internship   | Software Development       |
-| Project      | Console-Based Task Manager |
+| Detail       | Information                          |
+| ------------ | ------------------------------------ |
+| Organization | Cognifyz Technologies                |
+| Internship   | Software Development                 |
+| Task         | Task 5                               |
+| Project      | Task Manager with File-Based Storage |
 
 ---
 
 **Thank you for visiting my project!**
 
-If you find this project useful, feel free to explore the code and share your feedback.
+Feel free to explore the code and share your feedback.

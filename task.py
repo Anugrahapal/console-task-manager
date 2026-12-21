@@ -8,7 +8,6 @@ class Task:
 
     def display_task(self):
         status = "Completed" if self.completed else "Pending"
-
         print(f"Task ID: {self.task_id}")
         print(f"Title: {self.title}")
         print(f"Description: {self.description}")
